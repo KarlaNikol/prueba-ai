@@ -1,0 +1,161 @@
+﻿node.exe : npm notice run qa-automation-portfolio@2.0.0 npx
+En línea: 1 Carácter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Users\Personal\AppData\Roami ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice run ...folio@2.0.0 npx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice run ^"playwright^" test tests/e2e/registro-casos.spec.ts --reporter=list,html
+
+Running 28 tests using 1 worker
+
+  Ô£ô   1 tests\e2e\registro-casos.spec.ts:61:7 ÔÇ║ C01 ┬À REQ-R01..R05, REQ-R07 ┬À registro exitoso con datos v├ílidos muestra confirmaci├│n (13.5s)
+  Ô£ô   2 tests\e2e\registro-casos.spec.ts:61:7 ÔÇ║ C04 ┬À REQ-R04 ┬À contrase├▒a con 8 caracteres (m├¡nimo inclusive) permite registro (1.9s)
+  Ô£ô   3 tests\e2e\registro-casos.spec.ts:61:7 ÔÇ║ C05 ┬À REQ-R04 ┬À contrase├▒a con 64 caracteres (m├íximo inclusive) permite registro (1.7s)
+  Ô£ô   4 tests\e2e\registro-casos.spec.ts:61:7 ÔÇ║ C08 ┬À REQ-R05 ┬À edad igual a 16 (m├¡nimo inclusive) permite registro (1.8s)
+  Ô£ô   5 tests\e2e\registro-casos.spec.ts:61:7 ÔÇ║ C09 ┬À REQ-R05 ┬À edad igual a 99 (m├íximo inclusive) permite registro (1.9s)
+  Ô£ô   6 tests\e2e\registro-casos.spec.ts:61:7 ÔÇ║ C20 ┬À REQ-R02 ┬À nombre con 2 caracteres permite registro (borde inferior) (1.9s)
+  Ô£ô   7 tests\e2e\registro-casos.spec.ts:61:7 ÔÇ║ C21 ┬À REQ-R02 ┬À nombre con 50 caracteres permite registro (borde superior) (1.9s)
+  Ô£ô   8 tests\e2e\registro-casos.spec.ts:61:7 ÔÇ║ C27 ┬À REQ-R02 ┬À nombre con 3 caracteres (l├¡mite interior v├ílido) permite registro (1.9s)
+  Ô£ô   9 tests\e2e\registro-casos.spec.ts:61:7 ÔÇ║ C28 ┬À REQ-R02 ┬À nombre con 49 caracteres (l├¡mite interior v├ílido) permite registro (1.8s)
+  Ô£ÿ  10 tests\e2e\registro-casos.spec.ts:72:5 ÔÇ║ C24 ┬À REQ-R06 ┬À tras registro exitoso el formulario se limpia completamente (7.1s)
+  Ô£ô  11 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C02 ┬À REQ-R07 ┬À email ya existente en el sistema muestra error y no registra (2.0s)
+  Ô£ô  12 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C03 ┬À REQ-R04 ┬À contrase├▒a con 7 caracteres muestra error y no registra (1.7s)
+  Ô£ÿ  13 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C06 ┬À REQ-R04 ┬À contrase├▒a con 65 caracteres muestra error y no registra (6.7s)
+  Ô£ô  14 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C07 ┬À REQ-R05 ┬À edad igual a 15 muestra error y no registra (1.9s)
+  Ô£ô  15 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C10 ┬À REQ-R05 ┬À edad igual a 100 muestra error y no registra (1.9s)
+  Ô£ô  16 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C13 ┬À REQ-R01 ┬À nombre vac├¡o muestra error de campo obligatorio y no registra (1.8s)
+  Ô£ô  17 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C14 ┬À REQ-R01 ┬À email vac├¡o muestra error de campo obligatorio y no registra (1.5s)
+  Ô£ô  18 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C15 ┬À REQ-R01 ┬À contrase├▒a vac├¡a muestra error de campo obligatorio y no registra (1.7s)
+  Ô£ô  19 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C16 ┬À REQ-R01, REQ-R05 ┬À edad vac├¡a muestra error de campo obligatorio y no registra (1.7s)
+  Ô£ô  20 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C17 ┬À REQ-R03 ┬À email sin arroba muestra error de formato inv├ílido y no registra (1.5s)
+  Ô£ÿ  21 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C18 ┬À REQ-R03 ┬À email con arroba sin dominio con punto muestra error de formato y no registra (6.7s)
+  Ô£ô  22 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C19 ┬À REQ-R02 ┬À nombre con 1 car├ícter muestra error de longitud y no registra (1.6s)
+  Ô£ô  23 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C22 ┬À REQ-R02 ┬À nombre con 51 caracteres muestra error de longitud y no registra (1.3s)
+  Ô£ô  24 tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C26 ┬À REQ-R03 ┬À email sin caracteres antes de la arroba muestra error de formato y no registra (1.5s)
+  Ô£ô  25 tests\e2e\registro-casos.spec.ts:186:5 ÔÇ║ C25 ┬À REQ-R01, REQ-R05 ┬À env├¡o con los cuatro campos vac├¡os muestra todos los errores obligatorios (1.6s)
+  Ô£ô  26 tests\e2e\registro-casos.spec.ts:222:7 ÔÇ║ C11 ┬À REQ-R05 ┬À edad con valor decimal no permite registro exitoso (1.7s)
+  Ô£ô  27 tests\e2e\registro-casos.spec.ts:222:7 ÔÇ║ C12 ┬À REQ-R05 ┬À edad con valor negativo no permite registro exitoso (1.6s)
+  Ô£ô  28 tests\e2e\registro-casos.spec.ts:222:7 ÔÇ║ C23 ┬À REQ-R02 ┬À nombre iniciando con espacio no permite registro exitoso (1.7s)
+
+
+  1) tests\e2e\registro-casos.spec.ts:72:5 ÔÇ║ C24 ┬À REQ-R06 ┬À tras registro exitoso el formulario se limpia completamente 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByLabel('Nombre completo')
+    Expected: ""
+    Received: "Laura Torres"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Nombre completo') with timeout 5000ms
+      - waiting for getByLabel('Nombre completo')
+        14 ├ù locator resolved to <input id="name" type="text" value="Laura Torres" placeholder="Ana Garc├¡a" data-testid="register-name" class="w-full rounded-md border border-input-border bg-background px-4 py-2.5 text-sm transition-colors placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"/>
+           - unexpected value "Laura Torres"
+
+
+      76 |   // VERIFICAR
+      77 |   await expect(registroCasosPage.mensajeExito).toBeVisible();
+    > 78 |   await expect(registroCasosPage.nombre).toHaveValue('');
+         |                                          ^
+      79 |   await expect(registroCasosPage.email).toHaveValue('');
+      80 |   await expect(registroCasosPage.contrasena).toHaveValue('');
+      81 |   await expect(registroCasosPage.edad).toHaveValue('');
+        at C:\Users\Personal\OneDrive\Documentos\qa-automation-portfolio-main\tests\e2e\registro-casos.spec.ts:78:42
+
+    attachment #1: screenshot (image/png) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    test-results\e2e-registro-casos-C24-┬À-R-150e3-rio-se-limpia-completamente\test-failed-1.png
+    ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+
+    Error Context: test-results\e2e-registro-casos-C24-┬À-R-150e3-rio-se-limpia-completamente\error-context.md
+
+    attachment #3: trace (application/zip) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    test-results\e2e-registro-casos-C24-┬À-R-150e3-rio-se-limpia-completamente\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\e2e-registro-casos-C24-┬À-R-150e3-rio-se-limpia-completamente\trace.zip
+
+    ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+
+  2) tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C06 ┬À REQ-R04 ┬À contrase├▒a con 65 caracteres muestra error y no registra 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('La contrase├▒a no puede tener m├ís de 64 caracteres', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('La contrase├▒a no puede tener m├ís de 64 caracteres', { exact: true }) with timeout 5000ms
+      - waiting for getByText('La contrase├▒a no puede tener m├ís de 64 caracteres', { exact: true })
+
+
+      176 |
+      177 |     // VERIFICAR ┬À lo que S├ì pasa, lo que NO pasa, y d├│nde sigo
+    > 178 |     await expect(registroCasosPage.mensajeError(fila.error)).toBeVisible();
+          |                                                              ^
+      179 |     await expect(registroCasosPage.mensajeExito).not.toBeVisible();
+      180 |     await expect(registroCasosPage.botonCrearCuenta).toBeVisible();
+      181 |   });
+        at C:\Users\Personal\OneDrive\Documentos\qa-automation-portfolio-main\tests\e2e\registro-casos.spec.ts:178:62
+
+    attachment #1: screenshot (image/png) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    test-results\e2e-registro-casos-C06-┬À-R-b508b-muestra-error-y-no-registra\test-failed-1.png
+    ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+
+    Error Context: test-results\e2e-registro-casos-C06-┬À-R-b508b-muestra-error-y-no-registra\error-context.md
+
+    attachment #3: trace (application/zip) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    test-results\e2e-registro-casos-C06-┬À-R-b508b-muestra-error-y-no-registra\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\e2e-registro-casos-C06-┬À-R-b508b-muestra-error-y-no-registra\trace.zip
+
+    ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+
+  3) tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C18 ┬À REQ-R03 ┬À email con arroba sin dominio con punto muestra error de formato y no registra 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('El email no tiene un formato v├ílido', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('El email no tiene un formato v├ílido', { exact: true }) with timeout 5000ms
+      - waiting for getByText('El email no tiene un formato v├ílido', { exact: true })
+
+
+      176 |
+      177 |     // VERIFICAR ┬À lo que S├ì pasa, lo que NO pasa, y d├│nde sigo
+    > 178 |     await expect(registroCasosPage.mensajeError(fila.error)).toBeVisible();
+          |                                                              ^
+      179 |     await expect(registroCasosPage.mensajeExito).not.toBeVisible();
+      180 |     await expect(registroCasosPage.botonCrearCuenta).toBeVisible();
+      181 |   });
+        at C:\Users\Personal\OneDrive\Documentos\qa-automation-portfolio-main\tests\e2e\registro-casos.spec.ts:178:62
+
+    attachment #1: screenshot (image/png) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    test-results\e2e-registro-casos-C18-┬À-R-6534a-or-de-formato-y-no-registra\test-failed-1.png
+    ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+
+    Error Context: test-results\e2e-registro-casos-C18-┬À-R-6534a-or-de-formato-y-no-registra\error-context.md
+
+    attachment #3: trace (application/zip) ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+    test-results\e2e-registro-casos-C18-┬À-R-6534a-or-de-formato-y-no-registra\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\e2e-registro-casos-C18-┬À-R-6534a-or-de-formato-y-no-registra\trace.zip
+
+    ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+
+  3 failed
+    tests\e2e\registro-casos.spec.ts:72:5 ÔÇ║ C24 ┬À REQ-R06 ┬À tras registro exitoso el formulario se limpia completamente 
+    tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C06 ┬À REQ-R04 ┬À contrase├▒a con 65 caracteres muestra error y no registra 
+    tests\e2e\registro-casos.spec.ts:173:7 ÔÇ║ C18 ┬À REQ-R03 ┬À email con arroba sin dominio con punto muestra error de formato y no registra 
+  25 passed (1.4m)
+
+[36m  Serving HTML report at http://localhost:9323. Press Ctrl+C to quit.[39m
