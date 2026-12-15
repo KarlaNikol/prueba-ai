@@ -70,6 +70,7 @@ for (const fila of positivos) {
 // Caso C24 · REQ-R06 · Limpieza completa del formulario tras registro exitoso.
 // Fuente: docs/casos-registro.md §5, fila C24.
 test('C24 · REQ-R06 · tras registro exitoso el formulario se limpia completamente', async ({ registroCasosPage }) => {
+  test.fail(); // BUG-REG-01, visto el 6/12/2026 y 14/12/2026: el campo Nombre completo conserva el valor tras registrar.
   // ACTUAR
   await registroCasosPage.registrarse('Laura Torres', emailUnico('C24'), 'ClaveSegura2026', '22');
 
@@ -82,7 +83,17 @@ test('C24 · REQ-R06 · tras registro exitoso el formulario se limpia completame
 });
 
 // Casos negativos con mensaje de error definido (C02, C03, C06, C07, C10, C13–C19, C22, C26)
-const negativosConMensaje = [
+const negativosConMensaje: Array<{
+  caso: string;
+  req: string;
+  titulo: string;
+  nombre: string;
+  email: string;
+  contrasena: string;
+  edad: string;
+  error: string;
+  bugConocido?: string;
+}> = [
   {
     caso: 'C02', req: 'REQ-R07',
     titulo: 'email ya existente en el sistema muestra error y no registra',
@@ -100,6 +111,7 @@ const negativosConMensaje = [
     titulo: 'contraseña con 65 caracteres muestra error y no registra',
     nombre: 'Carlos Méndez', email: 'c06.test@ejemplo.com', contrasena: 'a'.repeat(65), edad: '25',
     error: 'La contraseña no puede tener más de 64 caracteres',
+    bugConocido: 'BUG-REG-02, visto el 6/12/2026 y 14/12/2026: no muestra el mensaje de máximo 64 caracteres.',
   },
   {
     caso: 'C07', req: 'REQ-R05',
@@ -148,6 +160,7 @@ const negativosConMensaje = [
     titulo: 'email con arroba sin dominio con punto muestra error de formato y no registra',
     nombre: 'Carlos Méndez', email: 'carlos@ejemplo', contrasena: 'ClaveSegura2026', edad: '25',
     error: 'El email no tiene un formato válido',
+    bugConocido: 'BUG-REG-03, visto el 6/12/2026 y 14/12/2026: no muestra el mensaje de formato inválido.',
   },
   {
     caso: 'C19', req: 'REQ-R02',
@@ -171,6 +184,9 @@ const negativosConMensaje = [
 
 for (const fila of negativosConMensaje) {
   test(`${fila.caso} · ${fila.req} · ${fila.titulo}`, async ({ registroCasosPage }) => {
+    if (fila.bugConocido) {
+      test.fail();
+    }
     // ACTUAR
     await registroCasosPage.registrarse(fila.nombre, fila.email, fila.contrasena, fila.edad);
 

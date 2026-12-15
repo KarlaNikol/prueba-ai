@@ -14,12 +14,20 @@ en [/documentacion](https://playground.calidadsinhumo.com/documentacion).
 ## Objetivos 
 - Validar que el módulo de registro funcione correctamente ante diferentes escenarios de entrada, verificando que:
 
-- Los usuarios puedan registrarse con información válida.
-- Se apliquen correctamente las reglas de validación.
+- Los usuarios puedan registrarse con información válida
 - Se identifiquen los campos obligatorios.
 - Se validen los formatos y longitudes permitidas.
 - Se impida el registro de información que no cumpla las reglas de negocio.
 - Se visualicen correctamente los mensajes de confirmación y error.
+
+## Módulo de registro (guía rápida)
+
+El módulo de registro cubre desde los requisitos hasta tres niveles de pruebas automatizadas:
+
+1. **Documentación y casos:** nace en `docs/HU-registro.md` (`REQ-R01`–`REQ-R07`). De ahí salen los 28 casos E2E (`docs/casos-registro.md`, auditados en `docs/revision-registro.md`) y su mapeo para API (`docs/casos-api-registro.md` junto con `docs/contrato-api.md` §4).
+2. **Pruebas E2E (UI):** `tests/e2e/registro-casos.spec.ts` usa el Page Object `pages/registrocasos.page.ts` (vía fixture `registroCasosPage`) para validar los 28 escenarios en pantalla (`C01`–`C28`).
+3. **Pruebas API:** `tests/api/register.api.spec.ts` usa `services/register.service.ts` (fixture `registroApi`) contra `POST https://academia-sin-humo.vercel.app/api/register` en los 8 casos con status definido en el contrato (`201` éxito y `422` correo duplicado). `C24` (limpiar formulario) es solo UI.
+4. **Pruebas integradas (API + UI):** `tests/integrado/registro-consistencia.spec.ts` valida los 3 flujos críticos de punta a punta sobre `https://academia-sin-humo.vercel.app` compartiendo sesión (`page.request`): alta en API → rechazo en UI, alta en UI → `422` en API, y alta en API → inicio de sesión en `/login`.
 
 ## Comandos
 
@@ -28,6 +36,8 @@ npm install
 npx playwright install chromium
 npm test
 npx playwright test tests/e2e/registro-casos.spec.ts
+npx playwright test tests/api/register.api.spec.ts
+npx playwright test tests/integrado/registro-consistencia.spec.ts
 ```
 
 | Comando | Para qué |
@@ -43,21 +53,33 @@ npx playwright test tests/e2e/registro-casos.spec.ts
 qa-automation-portfolio-main/
 │
 |docs/   "Historias, casos, contrato, estrategia, mapa de selectores y revisiones"
-│   └── HU-registro.md
-│   └── casos-registro.md
+│   ├── HU-registro.md
+│   ├── casos-registro.md
+│   ├── revision-registro.md
+│   ├── contrato-api.md
+│   └── casos-api-registro.md
 |
-├── evidence/   "Evidencia de las pruebas realizadas en formato TXT"
-│   └── validación-registro-casos.txt
+├── evidence/   "Evidencia de HTML y validaciones"
+│   └── registro-form.html
 |
-├── pages/ "Reservado para page objects"
-│   └── registro-casos.page.ts
+├── pages/ "Page Objects"
+│   ├── registro.page.ts
+│   └── registrocasos.page.ts
 |
-├── reports/ "Reporte de la ejecución de los casos"
+├── services/ "Service Objects de API"
+│   └── register.service.ts
+|
+├── reports/ "Reportes de ejecución y revisión"
 │   └── reporte-registrocasos.md
 
 ├── tests/  "Tests de Playwright"
-│   └── e2e/
-│       └── registro-casos.spec.ts
+│   ├── fixtures.ts
+│   ├── e2e/
+│   │   └── registro-casos.spec.ts
+│   ├── api/
+│   │   └── register.api.spec.ts
+│   └── integrado/
+│       └── registro-consistencia.spec.ts
 │
 ├── test-results/
 │   └── Evidencias de ejecución y errores
@@ -80,6 +102,6 @@ qa-automation-portfolio-main/
 | S5 | JavaScript esencial y orden de ejecución asíncrona | `tests/orden-ejecucion.spec.ts` · `docs/js-esencial.md` |
 | S6 | Lectura del contrato de la API | `docs/contrato-api.md` |
 | S7 | Sistema de la IA en el repo y priorización por riesgo | `.agents/agents.md` · `.agents/rules/criterio-qa.md` · `.agents/skills/priorizar-automatizacion/` · `docs/estrategia-automatizacion.md` |
-| S8 | Casos de prueba derivados de historias de usuario | `docs/HU-login.md` · `docs/HU-registro.md` · `.agents/skills/derivar-casos-de-hu/` · `docs/casos-login.md` |
+| S8 | Casos de prueba derivados de historias de usuario | `docs/HU-registro.md` · `.agents/skills/derivar-casos-de-hu/` · `docs/casos-registro.md` |
 | S9 | Revisión de casos con rúbrica | `docs/casos-registro.md` · `.agents/skills/revisar-con-rubrica/` · `docs/revision-registro.md` |
-| S10 | `baseURL` compartida y fuente del primer test E2E del login | `playwright.config.ts` · `docs/fuente-demostracion-c10.md` · `docs/mapa-selectores.md` |
+| S10 | `baseURL` compartida y fuente del primer test E2E del login | `playwright.config.ts` · `docs/fuente-demostracions-c10.md` · `docs/mapa-selectores.md` |

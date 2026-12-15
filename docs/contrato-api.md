@@ -7,7 +7,7 @@
 > desarrollador. Cambia el formato, no cambia lo que tienes que hacer con él: **leerlo, usarlo y
 > verificarlo.**
 
-**Base URL:** `https://playground.calidadsinhumo.com`
+**Base URL:** `https://academia-sin-humo.vercel.app/api/register`
 **Fuente del documento:** `https://playground.calidadsinhumo.com/documentacion` — secciones 3, 5 y 6
 **Entregado por:** equipo de producto de Academia sin Humo
 
@@ -45,6 +45,7 @@
 | GET    | `/api/courses`  | **observación en Network** — REQ-C01 define qué muestra el catálogo, no el endpoint que lo alimenta | listar cursos con cupos y prerequisitos          |
 | GET    | `/api/auth/me`  | **observación en Network** — no está documentado                                                    | quién es la sesión actual                        |
 | GET    | `/api/progress` | **observación en Network** — no está documentado                                                    | inscripciones y progreso                         |
+| POST    | `/api/register` | documentación · sección 2                                                   | registro de casos                        |
 
 
 > **Ya hay una lección acá.** De los cinco endpoints que existen, **la documentación nombra dos**.
@@ -152,9 +153,22 @@ usuario.
 **Regla asociada (REQ-C04):** *"Al inscribirse exitosamente, el número de cupos disponibles debe
 reducirse en 1."*
 
+
+## 4. POST /api/register
+
+
+|                      |                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------ |
+| Status esperado      | `201` registro exitoso · `422` cuando el correo ya está registrado                                     |
+| REQ que lo respalda  | REQ-R01, REQ-R02, REQ-R03, REQ-R04 REQ-05, REQ-R06, REQ-07 definen el **contenido** del catálogo; el endpoint no está documentado aparte                   |
+| Qué devuelve         | `{"message": "Registro exitoso","user": {"name":"", "email": "", "age": ""}}  `                                                                          |
+| Campos de cada curso | `name`, `email`, `age` |
+| Registro de usuario    |                                                                             |
+
+**Regla asociada (REQ-R06):** *"Al registrarse exitosamente, se debe validar que las cajas de texto queden vacias para un nuevo registro" *
 ---
 
-## 4. Discrepancias observadas
+## 5. Discrepancias observadas
 
 > **Esta sección la escribes tú.** El resto de este archivo llegó escrito.
 >
@@ -199,7 +213,7 @@ citada con número · fecha.** Ninguna de las cinco es opinión.
 
 ---
 
-## 5. Lo que el contrato no define — incógnitas
+## 6. Lo que el contrato no define — incógnitas
 
 > También la escribes tú. Y **no es una falla**: es el mapa de los huecos del documento que te dieron.
 > Un QA que dice *"esto no está definido"* está haciendo su trabajo.
@@ -228,7 +242,7 @@ Si te cuesta arrancar, estas preguntas suelen destapar algo:
 
 ---
 
-## 6. Cómo organizar este contrato con IA
+## 7. Cómo organizar este contrato con IA
 
 La IA puede localizar y organizar los casos escritos en este contrato. No puede decidir si el
 producto cumple mientras no tenga evidencia de una ejecución.
@@ -260,7 +274,7 @@ conclusión.**
 
 ---
 
-## 7. Gate humano
+## 8. Gate humano
 
 - [ ] Leí el contrato antes de ejecutar: sé qué debía pasar en cada uno de los cinco casos.
 - [ ] Ejecuté yo, hoy, y sé con qué comando o desde qué pantalla.
@@ -276,7 +290,7 @@ IA"*, no *"me parece"*.
 
 ---
 
-## 8. Cuando no te dan contrato: explorar
+## 9. Cuando no te dan contrato: explorar
 
 Va a pasar, y más seguido de lo que te gustaría. No hay documentación, o la hay y quedó vieja. **No
 te quedas sin trabajo: cambias de fuente.** El procedimiento es este, y es el mismo en cualquier
@@ -303,7 +317,7 @@ producto.
 
 ---
 
-## 9. Adónde va este archivo
+## 10. Adónde va este archivo
 
 - **C7** lo lee para decidir qué vale la pena automatizar. Las filas de la sección 4 son candidatas
 fuertes: ya tienen endpoint, dato y resultado esperado.
