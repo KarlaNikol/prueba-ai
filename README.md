@@ -71,6 +71,7 @@ qa-automation-portfolio-main/
 |
 ├── reports/ "Reportes de ejecución y revisión"
 │   └── reporte-registrocasos.md
+│   └── reporte-ejecuciones-registro.md  
 
 ├── tests/  "Tests de Playwright"
 │   ├── fixtures.ts
