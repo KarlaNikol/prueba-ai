@@ -36,10 +36,12 @@
 > volver marcada `SIN CONTEXTO` — y eso es correcto, no es un fallo.
 
 - **Cada cuánto sale una versión nueva:**
-- **Qué parte del producto está por cambiar o en construcción:**
-- **Qué datos de prueba puedo preparar o resetear sin pedirle permiso a nadie:**
-- **Qué falla dejaría a un usuario afuera del producto:**
+- **Qué parte del producto está por cambiar o en construcción:** Producto quiere publicar el registro en la próxima versión y las notas del equipo dicen que el diseño del formulario no se va a tocar (`docs/HU-registro.md`, Notas del equipo). No hay información sobre cambios previstos en API, login o cursos.
+- **Qué datos de prueba puedo preparar o resetear sin pedirle permiso a nadie:** SIN CONTEXTO. La suite genera emails únicos para altas nuevas; no está documentado si se puede limpiar/resetear el entorno ni qué datos persistentes se pueden usar.
+- **Qué falla dejaría a un usuario afuera del producto:** Si falla el registro, la persona no llega al login ni a los cursos (`docs/HU-registro.md`, Notas del equipo). También falta confirmar qué otros flujos bloquean el acceso.
 - **Cuánto tiempo tengo por semana para mantener tests:**
+
+> **Pendiente de la QA:** completar la frecuencia de releases, la disponibilidad/reset de datos y el tiempo semanal de mantenimiento. No asignar puntajes dependientes de esos datos hasta resolverlos.
 
 ---
 
@@ -71,8 +73,8 @@ dirección: más alto = mejor candidato a automatizar.**
 > criterio en 1 puede tumbar un puntaje alto, y eso se escribe en la columna «razón».
 >
 > Y al revés también: **tres candidatos pueden sacar 12 y terminar con tres decisiones distintas.**
-> Eso pasó en C7 con las filas `L1`, `E2` y `CAT1` de la sección 3. El total no las separó; las
-> separaron tres preguntas que los cuatro criterios no hacen:
+> En el ejercicio de C7, las filas `L1`, `E2` y `CAT1` obtuvieron ese total. El total no las separó;
+> las separaron tres preguntas que los cuatro criterios no hacen:
 >
 > - **¿para qué está este test?** — si no puedes declarar su propósito, no entra;
 > - **¿cuándo se escribe?** — un test contra un bug conocido y sin arreglar nace en rojo;
@@ -94,19 +96,21 @@ dirección: más alto = mejor candidato a automatizar.**
 
 ## 3. El backlog priorizado
 
-> Ordenado por decisión, no por total. Las dos primeras filas vienen resueltas como ejemplo: se
-> conservan, se corrigen o se borran, pero **no se copian**: cada fila tiene que tener tu razón.
+> Filas iniciales basadas en fuentes del repositorio y en la suite existente. Son **propuestas no
+> firmadas**: la QA debe confirmar la decisión y la razón. `SIN CONTEXTO` no equivale a cero ni
+> permite asignar total o zona.
 
 | # | Candidato | Fuente | Frec | Estab | Riesgo | Mant | Total | Zona | Decisión (mía) | Razón (mía) | Qué cambiaría mi decisión |
 |---|---|---|---:|---:|---:|---:|---:|---|---|---|---|
-| E1 | `POST /api/enroll` con body `{}` devuelve `400` y el mensaje `El campo courseId es obligatorio` | `contrato-api.md` §1 caso 2 · REQ-A03 | 3 | 2 | 2 | 3 | 10 | 🟢 | AUTOMATIZAR YA | Es el test más barato de todo el backlog: una request, un status y un texto exacto. Sirve de canario: si este endpoint se toca, se entera primero. | Si el mensaje vuelve a cambiar. Este mismo caso devolvía `500` el 11 de agosto y `400` el 17: seis días. Si cambia otra vez, la estabilidad baja a 1 y lo saco de la primera tanda. |
-| V1 | El botón *Iniciar sesión* conserva el color de marca y el título queda centrado | `mapa-selectores.md` · ningún REQ lo respalda | 1 | 2 | 1 | 1 | 5 | 🔴 | NO PROBAR · se mira en la revisión visual de cada versión | Es cosmético y no hay ningún requerimiento que lo defina, así que el test no podría citar una fuente. Además, una aserción de color se rompe con cada retoque de marca. | Si apareciera un requerimiento de contraste accesible, dejaría de ser cosmético: riesgo pasa a 3 y se automatiza con la herramienta de accesibilidad de C18. |
-| L1 | Login por pantalla con credenciales válidas muestra el mensaje de bienvenida con el nombre del usuario | `mapa-selectores.md` · REQ-L04 | 3 | 3 | 3 | 3 | 12 | 🟢 | AUTOMATIZAR YA | Es el arranque de la suite: si no se puede entrar, no sigue nada. Y es el único test del backlog que verifica REQ-L04, el saludo con el nombre: si el login entra pero saluda mal, ningún otro test se entera. | Si el equipo anuncia un rediseño del login, la estabilidad baja a 2 y lo reviso antes de escribirlo. |
-|  |  |  |  |  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |  |  |  |
+| REG-UI-01 | Registro UI válido muestra confirmación (`C01`) | `docs/HU-registro.md` CA1–CA5, CA7; `docs/casos-registro.md` C01; `tests/e2e/registro-casos.spec.ts` | SIN CONTEXTO | SIN CONTEXTO | 3 | SIN CONTEXTO | SIN CONTEXTO | SIN CONTEXTO | PENDIENTE: QA | PENDIENTE: QA | Cadencia de releases, datos de prueba/reset y tiempo de mantenimiento. |
+| REG-API-01 | `POST /api/register` con datos válidos devuelve `201` y la estructura de éxito (`API-01`) | `docs/contrato-api.md` §4; `docs/casos-api-registro.md` API-01; `tests/api/register.api.spec.ts` | SIN CONTEXTO | SIN CONTEXTO | 3 | SIN CONTEXTO | SIN CONTEXTO | SIN CONTEXTO | PENDIENTE: QA | PENDIENTE: QA | Cadencia de releases, confirmación del contrato de entrada y datos de prueba/reset. |
+| REG-UI-02 | Cuatro campos vacíos muestran sus cuatro errores (`C25`) | `docs/HU-registro.md` CA1, REQ-R01; `docs/casos-registro.md` C25; `tests/e2e/registro-casos.spec.ts` | SIN CONTEXTO | SIN CONTEXTO | 2 | SIN CONTEXTO | SIN CONTEXTO | SIN CONTEXTO | PENDIENTE: QA | PENDIENTE: QA | Cadencia de releases y tiempo de mantenimiento; confirmar que los textos de la captura aprobada siguen vigentes. |
+| REG-UI-03 | Tras registro exitoso se limpian los cuatro campos (`C24`) | `docs/HU-registro.md` CA6, REQ-R06; `docs/casos-registro.md` C24; `tests/e2e/registro-casos.spec.ts` | SIN CONTEXTO | SIN CONTEXTO | 2 | SIN CONTEXTO | SIN CONTEXTO | SIN CONTEXTO | PENDIENTE: QA | PENDIENTE: QA | Resolver y volver a verificar `BUG-REG-01`; el test actual está marcado como fallo esperado. |
+| COURSE-API-01 | Inscribirse reduce en 1 los cupos disponibles (`REQ-C04`) | `docs/contrato-api.md` §1, REQ-C04; `tests/api/courses.api.spec.ts` | SIN CONTEXTO | SIN CONTEXTO | 2 | SIN CONTEXTO | SIN CONTEXTO | SIN CONTEXTO | PENDIENTE: QA | PENDIENTE: QA | Resolver y volver a verificar `BUG-COURSES-01`; el test actual está marcado como fallo esperado. |
+
+> **Por confirmar antes de firmar:** las filas anteriores describen candidatos que ya tienen tests
+> asociados; no afirman que la suite se haya ejecutado en esta revisión ni que esté verde. La QA
+> completa los puntajes que dependan del contexto, decide el orden y escribe sus razones.
 
 ### Firma de esta versión del backlog
 
@@ -114,11 +118,11 @@ dirección: más alto = mejor candidato a automatizar.**
 > un ítem quedó afuera, la razón está escrita y tiene tu nombre al lado. Una tabla generada por una
 > skill y sin firmar no es un backlog: es una propuesta.
 
-- **Firmo yo:**
+- **Firmo yo:** *(pendiente de la QA; no firmado)*
 - **Fecha:**
-- **Filas firmadas:** ___ de ___
-- **Quién propuso los puntajes:** `.agents/skills/priorizar-automatizacion` · corrida del ___
-- **Lo que NO firmo todavía, y qué dato me falta:**
+- **Filas firmadas:** 0 de 5
+- **Quién propuso los puntajes:** no se ejecutó una corrida de priorización; completar después de puntuar con contexto suficiente.
+- **Lo que NO firmo todavía, y qué dato me falta:** todas las filas; faltan decisiones y razones de la QA, además de contexto para frecuencia, estabilidad y mantenimiento.
 
 ---
 
@@ -130,24 +134,44 @@ dirección: más alto = mejor candidato a automatizar.**
 | Candidato descartado | Por qué no se automatiza | Qué se hace en su lugar |
 |---|---|---|
 | El botón *Iniciar sesión* conserva el color de marca | cosmético y sin requerimiento que lo respalde | revisión visual en cada versión |
-|  |  |  |
-|  |  |  |
+| Edad decimal (`C11`) | Ni `HU-registro.md` CA5 ni REQ-R05 dicen que la edad deba ser entera. No se asigna un resultado esperado. | Preguntar a Producto si se permite o se rechaza; si se confirma una regla, actualizar la fuente y derivar el caso. |
+| Edad negativa (`C12`) | REQ-R05 define el rango 16–99, pero no define el tratamiento del campo ni el mensaje ante `-18`; el test actual no demuestra que la regla de rango sea la causa del rechazo. | Preguntar a Producto cómo se valida y qué evidencia visual se espera; registrar la respuesta antes de mantener el caso como verificación de esa regla. |
+| Nombre con espacio inicial (`C23`) | REQ-R02 define longitud, pero no espacios iniciales. La regla y su error no tienen fuente confirmada. | Preguntar a Producto si se recorta, se acepta o se rechaza y cuál es el resultado esperado. |
 
 ---
 
 ## 5. Los tres primeros
 
-> Esta es la sección que se abre en **C10**. Lo que esté acá arriba es lo que se implementa primero.
+> Esta es la sección que se abrió en **C10** para ordenar la primera implementación. En esta versión,
+> los tres candidatos propuestos ya tienen tests asociados: el orden queda sujeto a la QA y no
+> representa tareas nuevas de implementación.
 
 | Orden | Candidato | Por qué va primero | Qué evidencia voy a producir |
 |---|---|---|---|
-| 1 |  |  |  |
-| 2 |  |  |  |
-| 3 |  |  |  |
+| 1 · propuesta | `REG-UI-01` · C01, registro UI válido | La HU describe el registro como puerta de entrada; el caso ya tiene fuente y test asociado. El orden final lo confirma la QA. | Resultado del test y comprobación del mensaje de éxito. Esto no demuestra por sí solo persistencia en base de datos. |
+| 2 · propuesta | `REG-API-01` · API-01, registro API válido | Comprueba por HTTP el camino feliz documentado para el endpoint de registro; el test ya existe. | Status `201`, `message` y campos `user.name`, `user.email` y `user.age`, según las aserciones actuales. |
+| 3 · propuesta | `REG-UI-02` · C25, cuatro campos vacíos | Comprueba los cuatro mensajes obligatorios definidos en la HU/captura; el test ya existe. | Visibilidad de los cuatro mensajes, ausencia del mensaje de éxito y botón visible. |
+
+> **Orden y selección pendientes de la QA.** Son propuestas basadas en fuentes disponibles, no
+> decisiones firmadas ni confirmación de una ejecución reciente.
 
 **Lo que hoy no se puede verificar** (y por qué):
 
--
+- C11, C12 y C23: los tests actuales solo comprueban que no aparezca el mensaje de éxito y que el
+  botón siga visible. Eso también pasa si el navegador bloquea la entrada, si aparece un error
+  distinto o si la página no completa la acción. No demuestran cuál validación ocurrió ni que el
+  servidor no haya creado la cuenta. Hace falta observar el comportamiento y obtener una regla de
+  Producto antes de fijar el resultado esperado.
+- Validaciones negativas de la API de registro: `docs/casos-api-registro.md` mantiene pendientes
+  preguntas sobre status/cuerpo de error y contrato de entrada. La suite actual de registro API
+  comprueba casos de éxito y duplicado; no cubre esas respuestas negativas.
+- C24 y el test de inscripción de cursos están anotados como fallos conocidos (`BUG-REG-01`,
+  `BUG-COURSES-01`). C06 y C18 también tienen fallos conocidos en los casos UI. La existencia de
+  tests marcados `test.fail()` no demuestra que el producto ya cumpla; se requiere corregir y
+  verificar cada comportamiento.
+- La suite no demuestra funcionalidades fuera de sus aserciones, compatibilidad con todos los
+  navegadores, accesibilidad ni persistencia real de cada registro. Esas afirmaciones requieren
+  evidencia específica y no se infieren de un mensaje visible o de un status HTTP.
 
 ---
 
@@ -157,7 +181,10 @@ dirección: más alto = mejor candidato a automatizar.**
 > propia. No entra al backlog hasta que tenga fuente. **Esta sección no es un fracaso: es la
 > antesala.** Muchas veces una idea sin fuente es en realidad una pregunta que nadie hizo todavía.
 
--
+- Edad decimal: ¿se rechaza, se redondea o se admite? ¿Qué evidencia espera Producto en pantalla?
+- Edad negativa: ¿cómo debe responder el formulario cuando la entrada queda fuera del rango?
+- Espacios al inicio del nombre: ¿se recortan, se aceptan o se rechazan?
+- Estas son preguntas, no reglas ni resultados esperados. Hasta tener fuente aprobada, no convertirlas en casos automatizables.
 
 ---
 
@@ -170,6 +197,23 @@ dirección: más alto = mejor candidato a automatizar.**
 > otra sigue circulando vieja. Este archivo guarda **los criterios, la escala y las decisiones** —el
 > formato del documento—. La skill guarda **el procedimiento** —qué se le pide, con qué límites y
 > dónde para—.
+
+### Mi zona en este proyecto
+
+La zona se obtiene del total de los cuatro criterios de §2: **verde 10–12**, **amarillo 7–9** y
+**rojo 4–6**. No es una calificación de la QA ni una decisión automática. Para el backlog actual,
+las filas no tienen zona todavía: faltan datos para frecuencia, estabilidad y mantenimiento, así
+que no corresponde completar total ni color. Aunque una fila resulte verde, la decisión y la razón
+siguen siendo de la QA; un bug conocido, una pregunta de Producto o un test redundante pueden
+cambiar el orden o dejarlo condicionado.
+
+En esta propuesta, el registro aparece como área de alto impacto por ser la puerta de entrada, pero
+eso no firma su prioridad. La QA confirma el orden y distingue la cobertura UI de la cobertura API.
+Los casos C11, C12 y C23 quedan pendientes de aclaración de Producto antes de contarlos como
+verificación de una regla concreta. Los casos asociados a bugs conocidos se mantienen identificados
+como pendientes de corrección, no como evidencia de conformidad.
+
+### Cómo se usa la skill
 
 Lo que hay que saber para trabajar con ella:
 
@@ -213,8 +257,10 @@ aquello?"*, la respuesta tiene que ser una razón escrita, no *"lo puso la IA"* 
 - **C8** convierte este repositorio en un sistema de trabajo completo: las reglas de
   `.agents/rules/criterio-qa.md` cosechadas de verdad, `agents.md` entendido, la portabilidad a otras
   herramientas y una segunda skill empaquetada sin guía paso a paso.
-- **C9** toma la fila `L1` de la sección 3 y le genera casos de prueba con un juez que los revisa.
-- **C10** abre la sección 5 y toma el primer ítem: ese es el primer test de Playwright del curso.
+- **C9** tomó la fila `L1` de una versión anterior de la sección 3 y le generó casos de prueba con
+  un juez que los revisó.
+- **C10** abrió la sección 5 para elegir el primer test de Playwright; los candidatos de esta versión
+  ya tienen tests asociados, así que el orden propuesto debe confirmarse antes de asignar trabajo.
 - **C11 a C17** vuelven acá cada vez que hay que decidir qué se prueba a continuación.
 - **C18 a C20** lo usan como estrategia del proyecto final: un backlog con razones escritas es la
   parte del portfolio que se puede defender en una entrevista.
